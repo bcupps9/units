@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomic Units — Computational Physics Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E14;
+    --bg-raised: #12161F;
+    --ink: #EDEEF2;
+    --ink-dim: #8B93A6;
+    --electron: #4FD1FF;
+    --energy: #F2B84B;
+    --line: #1E2430;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  a { color: inherit; }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 6vw;
+    background: rgba(11, 14, 20, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .logo .unit {
+    color: var(--electron);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: var(--ink-dim);
+    font-size: 0.92rem;
+    transition: color 0.2s ease;
+  }
+
+  nav ul li a:hover, nav ul li a:focus-visible {
+    color: var(--electron);
+  }
+
+  .nav-cta {
+    border: 1px solid var(--electron);
+    color: var(--electron) !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 3px;
+    font-size: 0.88rem !important;
+  }
+
+  .nav-links { display: flex; align-items: center; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 7rem 6vw 4rem;
+    max-width: 1100px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--energy);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.05;
+    max-width: 15ch;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--electron);
+  }
+
+  .hero p.lede {
+    margin-top: 1.6rem;
+    max-width: 52ch;
+    font-size: 1.15rem;
+    color: var(--ink-dim);
+  }
+
+  .hero-actions {
+    margin-top: 2.4rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--electron);
+    color: #0B0E14;
+    font-weight: 500;
+    padding: 0.85rem 1.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary:hover, .btn-primary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(79, 209, 255, 0.25);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 0.85rem 1.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .btn-secondary:hover, .btn-secondary:focus-visible {
+    border-color: var(--ink-dim);
+  }
+
+  /* ---------- Constant ticker (signature element) ---------- */
+  .ticker-wrap {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-raised);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: scroll 38s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    .ticker-wrap { overflow-x: auto; }
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 1.1rem 2.5rem;
+    white-space: nowrap;
+    border-right: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+  }
+
+  .ticker-item .label { color: var(--ink-dim); }
+  .ticker-item .val { color: var(--electron); }
+  .ticker-item .sym { color: var(--energy); }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    padding: 5.5rem 6vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  }
+
+  .section-head .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--ink-dim);
+    max-width: 32ch;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .service-card {
+    background: var(--bg);
+    padding: 2.2rem;
+  }
+
+  .service-card .index {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--energy);
+    font-size: 0.85rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.25rem;
+    margin: 0.9rem 0 0.7rem;
+  }
+
+  .service-card p {
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+  }
+
+  /* Approach / orbital diagram */
+  .approach {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .orbital {
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .orbital .nucleus {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--energy);
+    box-shadow: 0 0 20px 4px rgba(242, 184, 75, 0.5);
+    z-index: 2;
+  }
+
+  .orbital .ring {
+    position: absolute;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+
+  .orbital .ring.r1 { width: 42%; height: 42%; }
+  .orbital .ring.r2 { width: 68%; height: 68%; transform: rotate(30deg); }
+  .orbital .ring.r3 { width: 94%; height: 94%; transform: rotate(-20deg); }
+
+  .orbital .electron {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--electron);
+    box-shadow: 0 0 10px 2px rgba(79, 209, 255, 0.6);
+  }
+
+  .orbit-anim1 { animation: orbit1 6s linear infinite; }
+  .orbit-anim2 { animation: orbit2 9s linear infinite; }
+
+  @keyframes orbit1 {
+    from { transform: rotate(0deg) translateX(21%) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(21%) rotate(-360deg); }
+  }
+  @keyframes orbit2 {
+    from { transform: rotate(30deg) translateX(34%) rotate(-30deg); }
+    to { transform: rotate(390deg) translateX(34%) rotate(-390deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-anim1, .orbit-anim2 { animation: none; }
+  }
+
+  .approach ul {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .approach li {
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+  }
+
+  .approach li:last-child { border-bottom: 1px solid var(--line); }
+
+  .approach li strong {
+    color: var(--ink);
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  /* Contact */
+  .contact-block {
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 3.5rem;
+    text-align: center;
+  }
+
+  .contact-block h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); }
+  .contact-block p { color: var(--ink-dim); margin-top: 0.8rem; max-width: 42ch; margin-left: auto; margin-right: auto; }
+
+  .contact-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    padding: 2.5rem 6vw;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  @media (max-width: 720px) {
+    nav ul { gap: 1.2rem; }
+    .nav-cta { display: none; }
+    .approach { grid-template-columns: 1fr; }
+    .orbital { max-width: 260px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ATOMIC<span class="unit">·</span>UNITS</div>
+  <div class="nav-links">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <a href="#contact" class="nav-cta">Start a project</a>
+</nav>
+
+<div class="hero">
+  <span class="eyebrow mono">ħ = mₑ = e = 1</span>
+  <h1>Physics consulting, <em>rescaled</em> for your problem.</h1>
+  <p class="lede">We help research teams and deep-tech companies turn computational physics — quantum chemistry, electronic structure, and molecular simulation — into software that ships.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book a consult</a>
+    <a href="#services" class="btn-secondary">See what we do</a>
+  </div>
+</div>
+
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<section id="services">
+  <div class="section-head">
+    <h2>What we work on</h2>
+    <p class="tag">Three problems, one unit system.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="index mono">01</span>
+      <h3>Electronic structure</h3>
+      <p>DFT and post-Hartree-Fock workflows, benchmarked and tuned for the systems you actually study — not the textbook case.</p>
+    </div>
+    <div class="service-card">
+      <span class="index mono">02</span>
+      <h3>Simulation pipelines</h3>
+      <p>From molecular dynamics scripts to reproducible, version-controlled pipelines your whole team can run.</p>
+    </div>
+    <div class="service-card">
+      <span class="index mono">03</span>
+      <h3>Scientific software</h3>
+      <p>Turning research code into tools — internal dashboards, APIs, or products — without losing numerical rigor.</p>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="section-head">
+    <h2>How we think about scale</h2>
+    <p class="tag">Atomic units exist to make the equations disappear. Our process does the same for your codebase.</p>
+  </div>
+  <div class="approach">
+    <div class="orbital">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="nucleus"></div>
+      <div class="orbit-anim1"><div class="electron"></div></div>
+      <div class="orbit-anim2"><div class="electron"></div></div>
+    </div>
+    <ul>
+      <li><strong>Start from first principles</strong>We audit the physics before touching the code — wrong units break more projects than wrong syntax.</li>
+      <li><strong>Non-dimensionalize early</strong>Choosing the right unit system removes noise and numerical instability before it starts.</li>
+      <li><strong>Build for reproducibility</strong>Every result ships with the environment, seed, and parameters that produced it.</li>
+      <li><strong>Hand off, not lock in</strong>You end up with software your team owns and understands, not a black box.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-block">
+    <h2>Have a system that needs rescaling?</h2>
+    <p>Tell us about your problem — we'll reply with next steps within two business days.</p>
+    <div class="contact-actions">
+      <a href="mailto:hello@atomicunits.com" class="btn-primary">hello@atomicunits.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Atomic Units. All units natural.</div>
+  <div class="mono">a₀ · Eₕ · ħ</div>
+</footer>
+
+<script>
+  const constants = [
+    { label: 'Bohr radius', sym: 'a₀', val: '5.29177×10⁻¹¹ m' },
+    { label: 'Hartree energy', sym: 'Eₕ', val: '4.35974×10⁻¹⁸ J' },
+    { label: 'Reduced Planck', sym: 'ħ', val: '1 (by definition)' },
+    { label: 'Electron mass', sym: 'mₑ', val: '1 (by definition)' },
+    { label: 'Elementary charge', sym: 'e', val: '1 (by definition)' },
+    { label: 'Atomic time unit', sym: 't₀', val: '2.4189×10⁻¹⁷ s' },
+    { label: 'Fine-structure const.', sym: 'α', val: '7.29735×10⁻³' },
+  ];
+
+  const track = document.getElementById('tickerTrack');
+  const renderSet = () => constants.map(c =>
+    `<div class="ticker-item"><span class="sym">${c.sym}</span><span class="label">${c.label}</span><span class="val">${c.val}</span></div>`
+  ).join('');
+
+  // duplicate for seamless loop
+  track.innerHTML = renderSet() + renderSet();
+</script>
+
+</body>
+</html>
